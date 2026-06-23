@@ -3,245 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نرگس لفته‌ای | پورتفولیو</title>
+    <title>Narges Laftei | Portfolio</title>
     <style>
         :root {
-            --primary-purple: #ded1fd; 
-            --accent-pink: #020202;   
-            --dark-text: #16b1dc;     
-            --bg-color: #fdfcfe;
-            --card-bg: #ffffff;
-            --nav-bg: rgba(255, 255, 255, 0.8);
-            --section-bg: #f5f3ff;
-            --transition-speed: 0.4s;
+            --primary-bg: #ffffff;
+            --section-bg: #f6f8fa;
+            --text-main: #24292f;
+            --text-secondary: #57606a;
+            --accent-blue: #0969da;
+            --border-color: #d0d7de;
         }
 
-        [data-theme="dark"] {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
-            --nav-bg: rgba(30, 30, 30, 0.8);
-            --section-bg: #1a1a2e;
-        }
-
-        body, html {
+        body {
             margin: 0; padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-            background-color: var(--bg-color);
-            color: var(--dark-text);
-            transition: background-color var(--transition-speed), color var(--transition-speed);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.5;
         }
 
         nav {
-            position: fixed; top: 0; width: 100%;
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            display: flex; justify-content: center; align-items: center;
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        nav a {
-            margin: 0 15px; text-decoration: none;
-            color: var(--dark-text); font-weight: bold;
-            transition: 0.3s;
-        }
-        nav a:hover { color: var(--primary-purple); }
-
-        .theme-toggle {
-            cursor: pointer;
-            background: var(--primary-purple);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 35px; height: 35px;
-            margin-left: 20px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem;
+            padding: 15px 5%;
+            border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            background: #fff; position: sticky; top: 0; z-index: 100;
         }
 
-        .hero {
-            height: 100vh;
-            background-image: url('narges-glass.jpg.png'); 
-            background-size: cover; background-position: center;
-            display: flex; align-items: center; justify-content: flex-start;
-            padding-left: 8%;
-        }
-        .hero-card {
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(15px);
-            padding: 40px; border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.4);
-            max-width: 400px;
-            animation: slideIn 1s ease-out;
-            color: #333;
-        }
-        .hero-card h1 { font-size: 2.5rem; margin: 0; }
-        .hero-card p { font-size: 1.1rem; margin: 15px 0; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
 
-        .about {
-            padding: 100px 20px;
-            display: flex; align-items: center;
-            justify-content: center; gap: 60px;
-            background: var(--card-bg);
-        }
+        / بخش پروفایل (سمت چپ عکس گیت‌هاب) /
+        .profile-header { display: flex; gap: 40px; align-items: flex-start; margin-bottom: 50px; }
         .profile-img {
-            width: 320px; height: 320px;
-            border-radius: 50%;
+            width: 260px; height: 260px;
+            border-radius: 50%; border: 1px solid var(--border-color);
             object-fit: cover;
-            border: 10px solid var(--section-bg);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
-        .about-text { max-width: 500px; text-align: right; }
-        .about-text h2 { color: var(--primary-purple); font-size: 2rem; }
 
-        .dev-section {
-            padding: 80px 20px;
-            background: var(--section-bg);
+        .profile-info h1 { font-size: 26px; margin: 0; }
+        .profile-info .username { color: var(--text-secondary); font-size: 20px; font-weight: 300; }
+        .bio { margin: 20px 0; font-size: 16px; color: var(--text-main); }
+
+        / Tech Stack Badges /
+        .badge-container { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+        .badge {
+            padding: 5px 12px; border-radius: 5px; color: white; font-weight: bold; font-size: 12px;
             display: flex; align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 40px;
         }
-        .dev-card {
+        .bg-python { background: #3776ab; }
+        .bg-html { background: #e34f26; }
+        .bg-css { background: #1572b6; }
+        .bg-github { background: #181717; }
 
-            background: var(--card-bg);
-            border-radius: 30px;
-            overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            display: flex;
-            max-width: 900px;
-            width: 100%;
+        / بخش کارت‌های CS50 /
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .card {
+            border: 1px solid var(--border-color); border-radius: 6px;
+            padding: 20px; background: #fff;
         }
-        .dev-img {
-            width: 40%;
-            height: 400px;
-            object-fit: cover;
-        }
-        .dev-content {
-            padding: 40px;
-            width: 60%;
-        }
-        .dev-content h2 { color: var(--primary-purple); margin-top: 0; }
+        .card h3 { color: var(--accent-blue); margin-top: 0; }
 
-        .contact-section {
-            padding: 80px 20px;
-            text-align: center;
-            background: var(--card-bg);
-            color: var(--dark-text);
-        }
-        .contact-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-        .contact-item {
-            background: var(--section-bg);
-            padding: 15px 25px;
-            border-radius: 20px;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        .btn {
-            display: inline-block; padding: 12px 30px;
-            background: linear-gradient(90deg, var(--primary-purple), var(--accent-pink));
-            color: white; text-decoration: none;
-            border-radius: 50px; font-weight: bold;
-            transition: 0.3s;
-        }
-        .btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4); }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+        / فوتر و نقل قول */
+        footer {
+            text-align: center; padding: 60px 20px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px; font-style: italic; color: var(--text-secondary);
         }
 
         @media (max-width: 768px) {
-            .about { flex-direction: column; text-align: center; }
-            .about-text { text-align: center; }
-            .hero { justify-content: center; padding-left: 0; }
-            .dev-card { flex-direction: column; }
-            .dev-img { width: 100%; height: 300px; }
-            .dev-content { width: 100%; }
-            .contact-container { flex-direction: column; align-items: center; }
+            .profile-header { flex-direction: column; align-items: center; text-align: center; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
+
 <body>
 
-    <nav>
-        <a href="#home">خانه</a>
-        <a href="#about">درباره من</a>
-        <a href="#skills">تجربیات من</a>
-        <a href="#contact">ارتباط با من</a>
-        <button class="theme-toggle" id="theme-btn">🌙</button>
-    </nav>
+<nav>
+    <div style="font-weight: bold;">nargeslaftei-byte / README.md</div>
+    <div><a href="#contact" style="text-decoration: none; color: var(--accent-blue);">Contact</a></div>
+</nav>
 
-    <div id="home" class="hero">
-        <div class="hero-card">
-            <h1>نرگس لفته‌ای</h1>
-            <p>به دنیای خلاقیت من خوش آمدید. من در مسیری هستم تا ایده‌ها را به وب‌سایت‌های زیبا و کاربردی تبدیل کنم</p>
-            <a href="#about" class="btn">مطالعه بیشتر</a>
-        </div>
-    </div>
-
-    <div id="about" class="about">
+<div class="container">
+    <div class="profile-header">
+        <!-- در اینجا نام عکسی که در گیت‌هاب داری را جایگزین کن -->
         <img src="narges-new.jpg.png" alt="Narges" class="profile-img">
-        <div class="about-text">
-            <h2>درباره ی من</h2>
-            <p>من نرگس هستم؛ یک برنامه‌نویس وب که عاشق یادگیری چیزهای جدید در دنیای تکنولوژی است. هدف من این است که با طراحی‌های مدرن، تجربه‌ای برای کاربر بسازم که باعث لبخندش شود.</p>
-            <a href="#contact" class="btn">سیم ارتباطمون وصله ?</a>
-        </div>
-    </div>
 
-    <div id="skills" class="dev-section">
-        <div class="dev-card">
-            <img src="narges-dev.jpg.png" alt="Developer" class="dev-img">
-            <div class="dev-content">
-                <h2>تخصص من</h2>
-                <p>طراحی و ساخت وب‌سایت‌های سریع و واکنش‌گرا با استفاده از جدیدترین ابزارهای وب.</p>
-                <p>تکنولوژی‌ها: HTML, CSS, JavaScript و UI/UX Design</p>
-                <a href="#" class="btn">مشاهده نمونه‌کارها</a>
+        <div class="profile-info">
+            <h1>Narges Laftei</h1>
+            <div class="username">nargeslaftei-byte</div>
+            <p class="bio">Aspiring Software Engineer | Passionate about AI & Coding | On a journey to excellence and beyond</p>
+
+            <div style="font-size: 14px; color: var(--text-secondary);">
+                📍 Iran <br>
+                📧 narges.laftei@gmail.com
             </div>
         </div>
     </div>
 
-    <div id="contact" class="contact-section">
+    <h2>🚀 About Me</h2>
+    <ul>
+        <li>🎓 I'm a passionate <b>Software Engineering Student</b> from Iran.</li>
+        <li>💻 Currently exploring the worlds of Coding, AI, and Mathematics.</li>
+        <li>🎯 My goal is to build impactful solutions and reach the highest academic peaks like Harvard.</li>
+    </ul>
 
-        <h2>مسیر اتصال مخاطبان</h2>
-        <div class="contact-container">
-            <div class="contact-item">📸 Instagram: @narges_sameri_</div>
-            <div class="contact-item">📞 Phone: +98 0902 762 1296</div>
+    <h2>🛠️ Tech Stack & Tools</h2>
+    <div class="badge-container">
+        <div class="badge bg-python">PYTHON</div>
+        <div class="badge bg-html">HTML5</div>
+        <div class="badge bg-css">CSS3</div>
+        <div class="badge bg-github">GITHUB</div>
+    </div>
+
+    <h2>📚 Currently Learning</h2>
+    <ul>
+        <li>Advanced Python & Data Structures.</li>
+        <li>Mastering Calculus and Engineering Mathematics.</li>
+    </ul>
+
+    <h2>⭐ Popular Courses (CS50)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>CS50's Web Programming</h3>
+            <p>Mastering Django, React, and Software Design.</p>
+        </div>
+        <div class="card">
+            <h3>CS50 for Lawyers</h3>
+            <p>Connecting Computer Science and Legal logic.</p>
         </div>
     </div>
 
-    <script>
-        const themeBtn = document.getElementById('theme-btn');
-        const body = document.body;
-
-        const currentTheme = localStorage.getItem('theme');
-        if (currentTheme) {
-            body.setAttribute('data-theme', currentTheme);
-            themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-        }
-
-        themeBtn.addEventListener('click', () => {
-            let theme = body.getAttribute('data-theme');
-            if (theme === 'dark') {
-                body.setAttribute('data-theme', 'light');
-                themeBtn.textContent = '🌙';
-                localStorage.setItem('theme', 'light');
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                themeBtn.textContent = '☀️';
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-    </script>
+    <footer>
+        "The best way to predict the future is to create it."
+    </footer>
+</div>
 
 </body>
 </html>
