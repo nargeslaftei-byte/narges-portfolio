@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نرگس لفته‌ای | پورتفولیو</title>
+    <style>
+        :root {
+            --primary-purple: #ded1fd; 
+            --accent-pink: #020202;   
+            --dark-text: #16b1dc;     
+            --bg-color: #fdfcfe;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --section-bg: #f5f3ff;
+            --transition-speed: 0.4s;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --nav-bg: rgba(30, 30, 30, 0.8);
+            --section-bg: #1a1a2e;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            margin: 0 15px; text-decoration: none;
+            color: var(--dark-text); font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--primary-purple); }
+
+        .theme-toggle {
+            cursor: pointer;
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px; height: 35px;
+            margin-left: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .hero {
+            height: 100vh;
+            background-image: url('narges-glass.jpg.png'); 
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: flex-start;
+            padding-left: 8%;
+        }
+        .hero-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            max-width: 400px;
+            animation: slideIn 1s ease-out;
+            color: #333;
+        }
+        .hero-card h1 { font-size: 2.5rem; margin: 0; }
+        .hero-card p { font-size: 1.1rem; margin: 15px 0; line-height: 1.6; }
+
+        .about {
+            padding: 100px 20px;
+            display: flex; align-items: center;
+            justify-content: center; gap: 60px;
+            background: var(--card-bg);
+        }
+        .profile-img {
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid var(--section-bg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .about-text { max-width: 500px; text-align: right; }
+        .about-text h2 { color: var(--primary-purple); font-size: 2rem; }
+
+        .dev-section {
+            padding: 80px 20px;
+            background: var(--section-bg);
+            display: flex; align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .dev-card {
+
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+        }
+        .dev-img {
+            width: 40%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .dev-content {
+            padding: 40px;
+            width: 60%;
+        }
+        .dev-content h2 { color: var(--primary-purple); margin-top: 0; }
+
+        .contact-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--card-bg);
+            color: var(--dark-text);
+        }
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .contact-item {
+            background: var(--section-bg);
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            display: inline-block; padding: 12px 30px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--accent-pink));
+            color: white; text-decoration: none;
+            border-radius: 50px; font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @media (max-width: 768px) {
+            .about { flex-direction: column; text-align: center; }
+            .about-text { text-align: center; }
+            .hero { justify-content: center; padding-left: 0; }
+            .dev-card { flex-direction: column; }
+            .dev-img { width: 100%; height: 300px; }
+            .dev-content { width: 100%; }
+            .contact-container { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#about">درباره من</a>
+        <a href="#skills">تجربیات من</a>
+        <a href="#contact">ارتباط با من</a>
+        <button class="theme-toggle" id="theme-btn">🌙</button>
+    </nav>
+
+    <div id="home" class="hero">
+        <div class="hero-card">
+            <h1>نرگس لفته‌ای</h1>
+            <p>به دنیای خلاقیت من خوش آمدید. من در مسیری هستم تا ایده‌ها را به وب‌سایت‌های زیبا و کاربردی تبدیل کنم</p>
+            <a href="#about" class="btn">مطالعه بیشتر</a>
+        </div>
+    </div>
+
+    <div id="about" class="about">
+        <img src="narges-new.jpg.png" alt="Narges" class="profile-img">
+        <div class="about-text">
+            <h2>درباره ی من</h2>
+            <p>من نرگس هستم؛ یک برنامه‌نویس وب که عاشق یادگیری چیزهای جدید در دنیای تکنولوژی است. هدف من این است که با طراحی‌های مدرن، تجربه‌ای برای کاربر بسازم که باعث لبخندش شود.</p>
+            <a href="#contact" class="btn">سیم ارتباطمون وصله ?</a>
+        </div>
+    </div>
+
+    <div id="skills" class="dev-section">
+        <div class="dev-card">
+            <img src="narges-dev.jpg.png" alt="Developer" class="dev-img">
+            <div class="dev-content">
+                <h2>تخصص من</h2>
+                <p>طراحی و ساخت وب‌سایت‌های سریع و واکنش‌گرا با استفاده از جدیدترین ابزارهای وب.</p>
+                <p>تکنولوژی‌ها: HTML, CSS, JavaScript و UI/UX Design</p>
+                <a href="#" class="btn">مشاهده نمونه‌کارها</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="contact-section">
+
+        <h2>مسیر اتصال مخاطبان</h2>
+        <div class="contact-container">
+            <div class="contact-item">📸 Instagram: @narges_sameri_</div>
+            <div class="contact-item">📞 Phone: +98 0902 762 1296</div>
+        </div>
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('theme-btn');
+        const body = document.body;
+
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.setAttribute('data-theme', currentTheme);
+            themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            let theme = body.getAttribute('data-theme');
+            if (theme === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+
+</body>
+</html>
